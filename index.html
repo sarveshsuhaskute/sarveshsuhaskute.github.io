@@ -173,6 +173,21 @@ h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:56px;max-width:800px}
 .arrow{position:absolute;top:12px;right:12px;width:38px;height:38px;z-index:1;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);backdrop-filter:blur(6px);display:grid;place-items:center;transition:.3s}
 .proj:hover .arrow{background:#fff;color:#000;transform:rotate(-45deg)}
 
+/* more projects */
+.more-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:72px 0 20px}
+.more-head h3{font-size:1.6rem}
+.more-head a{color:var(--b);font-size:.9rem}
+.more-head a:hover{text-decoration:underline}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:transform .3s,border-color .3s,background .3s}
+.mini:hover{transform:translateY(-5px);border-color:rgba(var(--rgbl),.4);background:rgba(var(--rgb),.07)}
+.mini-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mini h4{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;letter-spacing:-.02em}
+.mini-arrow{color:var(--mute);transition:.3s}
+.mini:hover .mini-arrow{color:var(--text);transform:translate(3px,-3px)}
+.mini p{color:var(--mute);font-size:.88rem;margin-top:8px;flex:1}
+.mini .tags{margin-top:14px}
+
 /* timeline */
 .timeline{position:relative;margin-left:10px;padding-left:40px;border-left:1px solid var(--line)}
 .tl{position:relative;padding:0 0 54px}
@@ -201,15 +216,15 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .in.rv,.in .rv{opacity:1;transform:none}
 
-@media(max-width:1000px){.projects{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.projects,.minis{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
   .term{max-width:520px}
-  .hero-grid,.about,.projects{grid-template-columns:1fr!important}
+  .hero-grid,.about,.projects,.minis{grid-template-columns:1fr!important}
   .bento{grid-template-columns:1fr 1fr}
   .cell.w2{grid-column:span 2}.cell.h2{grid-row:auto}
   section{padding:80px 0}
 }
-@media(max-width:560px){.bento{grid-template-columns:1fr}.cell.w2{grid-column:auto}.btns{gap:10px}.btn{padding:13px 20px;font-size:.9rem}.term{font-size:.74rem}.term-body{padding:16px}.btn.talk{display:none}}
+@media(max-width:560px){.minis{grid-template-columns:1fr!important}.bento{grid-template-columns:1fr}.cell.w2{grid-column:auto}.btns{gap:10px}.btn{padding:13px 20px;font-size:.9rem}.term{font-size:.74rem}.term-body{padding:16px}.btn.talk{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -282,12 +297,12 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
         <li><b>C / C++</b><span>eBPF programs · systems coursework</span></li>
         <li><b>SQL</b><span>RouteWise · PostgreSQL tuning</span></li>
         <li><b>JavaScript</b><span>Node/Express APIs · React dashboard</span></li>
-        <li><b>Java</b><span>OOP coursework</span></li>
+        <li><b>Java</b><span>Spring Boot ledger · LSM store</span></li>
       </ul>
     </div>
     <div class="cell rv" style="--d:.1s"><div class="ico">◐</div><h3>Web</h3><p>React dashboards, clean UIs.</p><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span></div></div>
-    <div class="cell rv" style="--d:.2s"><div class="ico">☰</div><h3>Backend</h3><p>Secure, tested APIs.</p><div class="tags"><span class="tag">Node</span><span class="tag">Express</span><span class="tag">Flask</span><span class="tag">JWT · RBAC</span></div></div>
-    <div class="cell w2 rv" style="--d:.15s"><div class="ico">⚙</div><h3>Systems &amp; Networking</h3><p>Linux internals, eBPF tracing, TCP/UDP sockets and DNS.</p><div class="tags"><span class="tag">Linux</span><span class="tag">eBPF / BCC</span><span class="tag">POSIX</span><span class="tag">Sockets</span><span class="tag">DNS</span></div></div>
+    <div class="cell rv" style="--d:.2s"><div class="ico">☰</div><h3>Backend</h3><p>Secure, tested APIs.</p><div class="tags"><span class="tag">Node</span><span class="tag">Express</span><span class="tag">Flask</span><span class="tag">Spring Boot</span><span class="tag">JWT · RBAC</span></div></div>
+    <div class="cell w2 rv" style="--d:.15s"><div class="ico">⚙</div><h3>Systems &amp; Networking</h3><p>Linux internals, eBPF tracing, TCP/UDP sockets and DNS.</p><div class="tags"><span class="tag">Linux</span><span class="tag">eBPF / BCC</span><span class="tag">POSIX</span><span class="tag">Sockets</span><span class="tag">DNS</span><span class="tag">Embedded C</span><span class="tag">AVR</span></div></div>
     <div class="cell rv" style="--d:.1s"><div class="ico">▤</div><h3>Databases</h3><p>Schema design to tuning.</p><div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Indexing</span></div></div>
     <div class="cell rv" style="--d:.2s"><div class="ico">⌥</div><h3>DevOps</h3><p>Ship with confidence.</p><div class="tags"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div></div>
     <div class="cell w2 rv" style="--d:.15s"><div class="ico">✦</div><h3>AI &amp; ML</h3><p>Fine-tuning small language models, running them locally, and optimising how models execute.</p><div class="tags"><span class="tag">LLMs</span><span class="tag">LoRA fine-tuning</span><span class="tag">MLX</span><span class="tag">Model evaluation</span><span class="tag">Computation graphs</span><span class="tag">Markov models</span></div></div>
@@ -324,6 +339,19 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
       <div class="proj-foot"><div class="tags" style="margin:0"><span class="tag">Python</span><span class="tag">Graph IR</span><span class="tag">ML Compilers</span></div></div></div>
     </div></a>
     </div>
+  <div class="more-head rv"><h3>More projects</h3><a href="https://github.com/sarveshsuhaskute?tab=repositories" target="_blank" rel="noopener">All on GitHub ↗</a></div>
+  <div class="minis">
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/payment-ledger" target="_blank" rel="noopener"><div class="mini-top"><h4>Payment Ledger</h4><span class="mini-arrow">↗</span></div><p>Double-entry payment ledger that stays correct under duplicate requests, simultaneous transfers and crashes.</p><div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/lsmkv" target="_blank" rel="noopener"><div class="mini-top"><h4>lsmkv</h4><span class="mini-arrow">↗</span></div><p>Crash-safe key-value store built from scratch as an LSM tree and compared with SQLite.</p><div class="tags"><span class="tag">Java</span><span class="tag">LSM tree</span><span class="tag">Storage</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/quietfault" target="_blank" rel="noopener"><div class="mini-top"><h4>QuietFault</h4><span class="mini-arrow">↗</span></div><p>Finds the smallest silent sensor fault in embedded devices, explains it and tests a fix. Replays on ATmega328P code in simavr.</p><div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">AVR</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/cachedoctor" target="_blank" rel="noopener"><div class="mini-top"><h4>CacheDoctor</h4><span class="mini-arrow">↗</span></div><p>Finds the lines of C code causing cache misses, suggests a fix and tests it with real timings, checked against Apple M3 Pro hardware counters.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">Performance</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/appx-ray" target="_blank" rel="noopener"><div class="mini-top"><h4>appx-ray</h4><span class="mini-arrow">↗</span></div><p>Learns an app's hidden state machine by using it, then finds the shortest sequence that exposes a bug.</p><div class="tags"><span class="tag">TypeScript</span><span class="tag">Testing</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/release-rehearsal" target="_blank" rel="noopener"><div class="mini-top"><h4>release-rehearsal</h4><span class="mini-arrow">↗</span></div><p>Rehearses the mixed old/new states of a web app release, finds a safe release order and tests suggested fixes.</p><div class="tags"><span class="tag">TypeScript</span><span class="tag">Releases</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/chipswap" target="_blank" rel="noopener"><div class="mini-top"><h4>chipswap</h4><span class="mini-arrow">↗</span></div><p>Checks whether an old 8051 program still works on a faster 8051-compatible chip, finds the timing problems and tests a fix.</p><div class="tags"><span class="tag">TypeScript</span><span class="tag">8051</span><span class="tag">Embedded</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/keyfall" target="_blank" rel="noopener"><div class="mini-top"><h4>keyfall</h4><span class="mini-arrow">↗</span></div><p>Shows which data a stolen secret exposes in a running encrypted app, and proves it by decrypting captured traffic.</p><div class="tags"><span class="tag">Python</span><span class="tag">Security</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/offerguard" target="_blank" rel="noopener"><div class="mini-top"><h4>offerguard</h4><span class="mini-arrow">↗</span></div><p>A compiler that checks shop discount rules for losses and generates checkout code.</p><div class="tags"><span class="tag">TypeScript</span><span class="tag">Compilers</span></div></a>
+    <a class="mini rv" href="https://github.com/sarveshsuhaskute/overthink" target="_blank" rel="noopener"><div class="mini-top"><h4>overthink</h4><span class="mini-arrow">↗</span></div><p>An MCTS agent that watches its own search and notices when thinking longer makes its decision worse.</p><div class="tags"><span class="tag">Python</span><span class="tag">MCTS</span><span class="tag">AI</span></div></a>
+  </div>
 </div></section>
 
 <section id="journey"><div class="wrap">

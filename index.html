@@ -279,9 +279,9 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
     </div>
     <div class="stats">
       <div class="stat rv"><b class="grad-text" data-n="9.36" data-s="">0</b><span>CGPA</span><small>VIT Vellore</small></div>
-      <div class="stat rv" style="--d:.1s"><b class="grad-text" data-n="120" data-s=" ms">0</b><span>API response time, down from 850 ms</span><small>Supertech internship</small></div>
-      <div class="stat rv" style="--d:.2s"><b class="grad-text" data-n="257" data-s="×">0</b><span>faster queries after indexing</span><small>RouteWise</small></div>
-      <div class="stat rv" style="--d:.3s"><b class="grad-text" data-n="99.25" data-s="%">0</b><span>cache hit rate, matching the kernel</span><small>eBPF prefetcher</small></div>
+      <div class="stat rv" style="--d:.1s"><b class="grad-text" data-n="7" data-s="×">0</b><span>faster API responses, from 850 ms to 120 ms</span><small>Supertech internship</small></div>
+      <div class="stat rv" style="--d:.2s"><b class="grad-text" data-n="257" data-s="×">0</b><span>faster queries at peak, on 200,000 rows</span><small>RouteWise</small></div>
+      <div class="stat rv" style="--d:.3s"><b class="grad-text" data-n="20000" data-s="">0</b><span>test payments through forced crashes, none lost</span><small>Payment Ledger</small></div>
     </div>
   </div>
 </div></section>
@@ -413,7 +413,7 @@ document.querySelectorAll('.rv,.cell').forEach(n=>io.observe(n));
 function count(n){
   if(n.done)return;n.done=1;
   const to=+n.dataset.n,s=n.dataset.s||'',t0=performance.now();
-  (function f(t){const p=Math.min((t-t0)/1600,1);n.textContent=(+(to*(1-Math.pow(1-p,4))).toFixed(to%1?2:0))+s;if(p<1)requestAnimationFrame(f)})(t0);
+  (function f(t){const p=Math.min((t-t0)/1600,1);n.textContent=(+(to*(1-Math.pow(1-p,4))).toFixed(to%1?2:0)).toLocaleString("en-US")+s;if(p<1)requestAnimationFrame(f)})(t0);
 }
 
 // scroll progress + active nav
